@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    
+    <Title text="Customer Details" level="H5" class="sapUiTinyMarginBottom"/>
+
+    <ObjectHeader
+        title="{formModel>/Firstname} {formModel>/Lastname}" titleLevel="H4"
+        number="{formModel>/SalesId}"
+        numberUnit="Sales ID"
+        intro="{formModel>/Address}"
+        icon="sap-icon://customer"
+        responsive="true">
+        <attributes>
+            <ObjectAttribute title="Purchase Date" text="{path: 'formModel>/PurDate', formatter: '.formatter.formatDate'}" />
+            <ObjectAttribute title="Paymode" text="{formModel>/Paymode}" />
+        </attributes>
+    </ObjectHeader>
+</core:FragmentDefinition>

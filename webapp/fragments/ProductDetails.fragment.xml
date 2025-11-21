@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+
+        <Title text="Product Details" level="H5" class="sapUiTinyMarginBottom"/>
+
+        <ObjectHeader
+            title="{formModel>/CUSTORDNAV/results/0/ProName}" titleLevel="H4"
+            number="{path: 'formModel>/CUSTORDNAV/results/0/Price', formatter: '.formatter.removeLeadingZeros'}"
+            numberUnit="INR"
+            icon="sap-icon://product"
+            iconDensityAware="true"
+            responsive="true"
+            class="sapUiSmallMarginBottom">
+
+            <attributes>
+                <ObjectAttribute
+                    title="Quantity"
+                    text="{path: 'formModel>/CUSTORDNAV/results/0/ProQuant', formatter: '.formatter.removeLeadingZeros'}" />
+                <ObjectAttribute
+                    title="Sales ID"
+                    text="{formModel>/SalesId}" />
+            </attributes>
+        </ObjectHeader>
+</core:FragmentDefinition>

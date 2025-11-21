@@ -1,0 +1,159 @@
+<mvc:View
+    controllerName="ns.zcustorddet.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f">
+
+    <f:FlexibleColumnLayout id="fcl">
+
+        <!-- Begin Column -->
+        <f:beginColumnPages>
+            <Page id="masterPage" title="{i18n>crudPageTitle}">
+                <content>
+                    <Toolbar>
+                        <MultiComboBox
+                            id="salesIdCombo"
+                            placeholder="{i18n>selectSalesId}"
+                            selectionChange="onMultiSelect"
+                            items="{
+                                path: 'customerModel>/customerDataSet',
+                                sorter: { path: 'SalesId' }
+                            }">
+                            <core:Item key="{customerModel>SalesId}" text="{customerModel>SalesId}" />
+                        </MultiComboBox>
+                    </Toolbar>
+
+                    <List 
+                        id="salesList"
+                        items="{customerModel>/customerDataSet}"
+                        mode="SingleSelectMaster"
+                        itemPress="onSalesSelect">
+                        <items>
+                            <StandardListItem 
+                                title="{customerModel>SalesId}"
+                                description="{customerModel>Firstname} {customerModel>Lastname}"
+                                type="Active"/>
+                        </items>
+                    </List>
+                </content>
+            </Page>
+        </f:beginColumnPages>
+
+        <!-- Mid Column -->
+        <f:midColumnPages>
+            <Page id="detailPage" title="{i18n>detailPageTitle}">
+                
+                <!-- 🔹 Close button -->
+              <headerContent>
+                    <Button 
+                        icon="sap-icon://full-screen"
+                        tooltip="{i18n>fullScreen}"
+                        type="Transparent"
+                        press="onToggleFullScreen" />
+
+                    <!-- 🔹 Create Button (file-add icon, green) -->
+                    <Button 
+                        icon="sap-icon://add-document"
+                        tooltip="{i18n>btnCreate}"
+                        type="Transparent"
+                        press="onCreate"
+                        class="btnGreen" />
+
+                    <!-- 🔹 Update Button (blue) -->
+                    <Button 
+                        icon="sap-icon://edit"
+                        tooltip="{i18n>btnUpdate}"
+                        type="Transparent"
+                        press="onUpdate"
+                        class="btnBlue" />
+
+                    <!-- 🔹 Delete Button (red) -->
+                    <Button 
+                        icon="sap-icon://delete"
+                        tooltip="{i18n>btnDelete}"
+                        type="Transparent"
+                        press="onDelete"
+                        class="btnRed" />
+
+                    <!-- 🔹 Close Button -->
+                    <Button 
+                        icon="sap-icon://decline" 
+                        tooltip="{i18n>close}"
+                        type="Transparent"
+                        press="onCloseMidColumn" />
+
+                   <SearchField
+    id="searchSalesId"
+    width="250px"
+    placeholder="Enter Sales ID"
+    search=".onSearchSalesId"
+/>
+
+                     </headerContent>
+
+                <content>
+                    <VBox id="mainVBox" class="sapUiSmallMargin">
+
+                        <Title text="{i18n>customerData}" level="H2" titleStyle="H5"/>
+
+                        <Table 
+                            id="customerTable"
+                            items="{customerModel>/customerDataSet}"
+                            class="sapUiSmallMarginTop"
+                            mode="MultiSelect">
+
+                            <columns>
+                                <Column><Text text="{i18n>colSalesId}"/></Column>
+                                <Column><Text text="{i18n>colFirstName}"/></Column>
+                                <Column><Text text="{i18n>colPayMode}"/></Column>
+                                <Column><Text text="{i18n>colAddress}"/></Column>
+                                <Column><Text text="{i18n>colPurchaseDate}"/></Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem type="Navigation" press="onRowPress">
+                                    <cells>
+                                        <Link text="{customerModel>SalesId}" press=".onSalesIdPress" />
+                                        <Text text="{customerModel>Firstname} {customerModel>Lastname}"/>
+                                        <Text text="{customerModel>Paymode}"/>
+                                        <Text text="{customerModel>Address}"/>
+                                        <Text text="{parts: ['customerModel>PurDate'], formatter: '.formatter.formatDate'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                        <Title text="{i18n>productData}" level="H2" titleStyle="H5" class="sapUiSmallMarginTop"/>
+
+                        <Table 
+                            id="productTable"
+                            items="{customerModel>/productdataSet}"
+                            class="sapUiSmallMarginTop">
+
+                            <columns>
+                                <Column><Text text="{i18n>colSalesId}"/></Column>
+                                <Column><Text text="{i18n>colProName}"/></Column>
+                                <Column><Text text="{i18n>colProQuant}"/></Column>
+                                <Column><Text text="{i18n>colPrice}"/></Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{customerModel>SalesId}"/>
+                                        <Text text="{customerModel>ProName}"/>
+                                        <Text text="{path: 'customerModel>ProQuant', formatter: '.formatter.removeLeadingZeros'}"/>
+                                        <Text text="{path: 'customerModel>Price', formatter: '.formatter.removeLeadingZeros'}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                    </VBox>
+                </content>
+            </Page>
+        </f:midColumnPages>
+
+    </f:FlexibleColumnLayout>
+</mvc:View>

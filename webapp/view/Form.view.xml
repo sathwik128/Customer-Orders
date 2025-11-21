@@ -1,0 +1,116 @@
+<mvc:View
+    controllerName="ns.zcustorddet.controller.Form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout">
+
+    <Page
+        title="{i18n>customerandProductDetails}">
+
+        <content>
+            <VBox fitContainer="true" class="sapUiMediumMargin">
+
+             <f:SimpleForm
+    id="FormDisplay"
+    maxContainerCols="2"
+    editable="false"
+    layout="ResponsiveGridLayout"
+    title="{i18n>customerandProductDetails}"
+    labelSpanL="4"
+    labelSpanM="4"
+    emptySpanL="0"
+    emptySpanM="0"
+    columnsL="2"
+    columnsM="2">
+
+    <f:content>
+        <c:Title text="{i18n>customerDetails}" level="H3" />
+        <Label text="{i18n>salesId}" />
+        <Text text="{formModel>/SalesId}" />
+
+        <Label text="{i18n>customerName}" />
+        <Text text="{formModel>/Firstname} {formModel>/Lastname}" />
+
+        <Label text="{i18n>address}" />
+        <Text text="{formModel>/Address}" />
+
+        <Label text="{i18n>purDate}" />
+        <Text text="{path: 'formModel>/PurDate', formatter: '.formatter.formatDate'}" />
+
+        <Label text="{i18n>paymode}" />
+        <Text text="{formModel>/Paymode}" />
+
+        <c:Title text="{i18n>productDetails}" level="H3" />
+        <Label text="{i18n>ProName}" />
+        <Text text="{formModel>/CUSTORDNAV/results/0/ProName}" />
+
+        <Label text="{i18n>proQuant}" />
+        <Text text="{path: 'formModel>/CUSTORDNAV/results/0/ProQuant', formatter: '.formatter.removeLeadingZeros'}" />
+
+        <Label text="{i18n>price}" />
+        <Text text="{path: 'formModel>/CUSTORDNAV/results/0/Price', formatter: '.formatter.removeLeadingZeros'}" />
+
+        <!-- Rating label -->
+<Label text="{i18n>rating}" />
+
+<!-- RatingIndicator bound to model value and enabled flag -->
+<RatingIndicator
+    id="idRatingDisplay"
+    value="{formModel>/CUSTORDNAV/results/0/Rating}"
+    maxValue="5"
+    enabled="{formModel>/ratingEnabled}"
+    tooltip="{i18n>ratingTooltip}" />
+
+<Button
+    id="btnRate"
+    icon="sap-icon://favorite"
+    text="{i18n>btnRate}"
+    type="Transparent"
+    press=".onRatePress"
+    class="sapUiTinyMarginBegin" />
+
+
+    </f:content>
+</f:SimpleForm>
+
+
+                <VBox class="sapUiMediumMarginTop sapUiNoContentPadding sapUiSizeCompact">
+
+                    <HBox justifyContent="Start" alignItems="Center" class="sapUiSmallMarginBottom">
+                        <items>
+                            <c:Icon
+                                src="sap-icon://customer" size="2rem" color="#007cc0" 
+                                class="sapUiMediumMarginEnd" press=".onShowCustomerHeader" tooltip="{i18n>showCustomerDetails}" />
+
+                            <c:Icon
+                                src="sap-icon://product"
+                                size="2rem" color="green" class="sapUiMediumMarginEnd" press=".onShowProductHeader" tooltip="{i18n>showProductDetails}" />
+
+                            <c:Icon
+                                src="sap-icon://supplier" size="2rem"
+                                color="#5c5c5c" tooltip="Supplier Info (Coming Soon)" />
+                        </items>
+                    </HBox>
+
+                        <VBox id="customerHeaderBox" visible="false" class="sapUiSmallMarginEnd">
+                            <c:Fragment fragmentName="ns.zcustorddet.fragments.CustomerDetails" type="XML" />
+                        </VBox>
+
+                        <VBox id="productHeaderBox" visible="false">
+                            <c:Fragment fragmentName="ns.zcustorddet.fragments.ProductDetails" type="XML" />
+                        </VBox>                    
+                </VBox>
+
+                <VBox>
+                <Button text="SAP ERP" press="onClick"></Button>
+                <Image id="idImage" src="https://www.beonesolutions.com/wp-content/uploads/2024/02/SAP-Business-One-Core.jpg" visible="false" width="20%"></Image>
+                </VBox>
+
+            </VBox>
+
+        </content>
+        
+    </Page>
+</mvc:View>

@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="customerProductUpdateDialog" title="{i18n>updateDialogTitle}" draggable="true" resizable="true">
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+
+            <!-- Customer Fields -->
+            <Label text="{i18n>salesId}"/>
+            <Input id="updSalesId" editable="false"/> <!-- SalesId usually readonly -->
+
+            <Label text="{i18n>firstName}"/>
+            <Input id="updFirstName"/>
+
+            <Label text="{i18n>lastName}"/>
+            <Input id="updLastName"/>
+
+            <Label text="{i18n>address}"/>
+            <Input id="updAddress"/>
+
+            <Label text="{i18n>purchaseDate}"/>
+            <DatePicker id="updPurDate" displayFormat="yyyyMMdd" valueFormat="yyyyMMdd"/>
+
+            <Label text="{i18n>payMode}"/>
+            <Input id="updPaymode"/>
+
+            <!-- Product Fields -->
+            <Label text="{i18n>productName}"/>
+            <Input id="updProName"/>
+
+            <Label text="{i18n>quantity}"/>
+            <Input id="updProQuant"/>
+
+            <Label text="{i18n>price}"/>
+            <Input id="updPrice"/>
+
+        </f:SimpleForm>
+
+        <beginButton>
+            <Button text="{i18n>save}" press=".onSaveUpdatedCustomerProduct"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press=".onCancelUpdateCustomerProduct"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

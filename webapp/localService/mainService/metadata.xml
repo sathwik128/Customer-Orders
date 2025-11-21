@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZDEMO2_TEST_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="customerData" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesId"/>
+                </Key>
+                <Property Name="Paymode" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="payment mode" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SalesId" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="sales id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Firstname" Type="Edm.String" Nullable="false" MaxLength="32" sap:unicode="false" sap:label="Customer's Full Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lastname" Type="Edm.String" Nullable="false" MaxLength="16" sap:unicode="false" sap:label="Customer's Last Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PurDate" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="date online" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Address" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Address details" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="CUSTORDNAV" Relationship="ZDEMO2_TEST_SRV.CUSTORDASSOC" FromRole="FromRole_CUSTORDASSOC" ToRole="ToRole_CUSTORDASSOC"/>
+            </EntityType>
+            <EntityType Name="productdata" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesId"/>
+                </Key>
+                <Property Name="SalesId" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="sales id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="product name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProQuant" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="product quantity" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Price" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="price" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="CUSTORDASSOC" sap:content-version="1">
+                <End Type="ZDEMO2_TEST_SRV.customerData" Multiplicity="*" Role="FromRole_CUSTORDASSOC"/>
+                <End Type="ZDEMO2_TEST_SRV.productdata" Multiplicity="*" Role="ToRole_CUSTORDASSOC"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_CUSTORDASSOC">
+                        <PropertyRef Name="SalesId"/>
+                    </Principal>
+                    <Dependent Role="ToRole_CUSTORDASSOC">
+                        <PropertyRef Name="SalesId"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZDEMO2_TEST_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="customerDataSet" EntityType="ZDEMO2_TEST_SRV.customerData" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="productdataSet" EntityType="ZDEMO2_TEST_SRV.productdata" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="CUSTORDASSOCSet" Association="ZDEMO2_TEST_SRV.CUSTORDASSOC" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="customerDataSet" Role="FromRole_CUSTORDASSOC"/>
+                    <End EntitySet="productdataSet" Role="ToRole_CUSTORDASSOC"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://sbxs24.solco.global.nttdata.com:44300/sap/opu/odata/sap/ZDEMO2_TEST_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://sbxs24.solco.global.nttdata.com:44300/sap/opu/odata/sap/ZDEMO2_TEST_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

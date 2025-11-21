@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="customerProductDialog" title="{i18n>dialogTitle}" draggable="true" resizable="true">
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+            
+            <!-- Customer Fields -->
+            <!-- <FormattedText htmlText="&lt;span style='color:red;'&gt;*&lt;/span&gt; {i18n>salesId}" /> -->
+            <Label text="{i18n>salesId}" class="requiredBefore"/>
+            <Input id="idSalesId"/>
+            
+            <Label text="{i18n>firstName}" class="requiredBefore"/>
+            <Input id="idFirstName"/>
+            
+            <Label text="{i18n>lastName}" class="requiredBefore"/>
+            <Input id="idLastName"/>
+            
+            <Label text="{i18n>address}"  class="requiredBefore"/>
+            <Input id="idAddress"/>
+            
+            <Label text="{i18n>purchaseDate}" class="requiredBefore"/>
+            <DatePicker id="idPurDate" displayFormat="yyyyMMdd" valueFormat="yyyyMMdd"/>
+            
+            <!-- <Label text="{i18n>payMode}"/>
+            <Input id="idPaymode"/> -->
+
+            <Label text="{i18n>payMode}" class="requiredBefore"/>
+<ComboBox 
+    id="idPaymode" 
+    selectedKey="{customerModel>Paymode}" 
+    placeholder="Select Payment Mode"
+    change="onPaymodeChange">
+    <items>
+        <core:Item key="Card" text="Card"/>
+        <core:Item key="UPI" text="UPI"/>
+        <core:Item key="Net" text="Net"/>
+        <core:Item key="Cash" text="Cash"/>
+    </items>
+</ComboBox>
+
+            
+            <!-- Product Fields -->
+            <Label text="{i18n>productName}" class="requiredBefore"/>
+            <Input id="idProName"/>
+            
+            <Label text="{i18n>quantity}" class="requiredBefore"/>
+            <Input id="idProQuant"/>
+            
+            <Label text="{i18n>price}" class="requiredBefore"/>
+            <Input id="idPrice"/>
+            
+        </f:SimpleForm>
+        
+        <beginButton>
+            <Button text="{i18n>save}" press=".onSaveCustomerProduct" type="Accept" />
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>cancel}" press=".onCancelCustomerProduct" type="Reject"/>
+        </endButton>
+
+
+    </Dialog>
+</core:FragmentDefinition>
